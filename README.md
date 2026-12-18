@@ -261,6 +261,20 @@ python scripts/生成分集视频.py <项目目录> 01             # 全跑
 python scripts/生成分集视频.py <项目目录> 01 --model-version seedance2.0fast   # 没开即梦会员时
 ```
 
+#### 可选：用 Pixel Router 生成单张分镜图或单个视频段
+
+保留原来的即梦流程。只需要文字生成素材时，用 Python 3.10+，在环境变量 `PIXELROUTER_API_KEY` 中设置沙盒密钥，不要把密钥写入剧本或命令参数。
+
+```bash
+python scripts/生成素材.py --self-test
+python scripts/生成素材.py --prompt "湖边日出，竖屏远景" --output 分镜01
+python scripts/生成素材.py --type video --prompt "晨雾缓缓散去" --output 段01
+```
+
+默认竖屏 9:16，可用 `--aspect 16:9` 切换横屏。脚本自动补扩展名。仅向 Pixel Router 发送提示词和生成参数，真实生成时会转交选中的模型服务商。不会上传本地剧本、参考图或成片。
+
+沙盒按模拟余额和密钥限额返回已有样例，不扣真钱，样例仅供测试，请勿商用。真实生成按次报价扣费，需要真实密钥，并显式追加例如 `--allow-live --max-usd 2`（单次上限 2 美元）。超时后先到控制台查任务，避免重复付费。付费不保证商用授权，商用前请核对具体模型许可，可用 `--model 厂商/模型` 固定模型。费用和授权以[服务条款](https://pixelrouter.ai/terms)和[模型说明](https://pixelrouter.ai/models)为准（2026-12-18）。
+
 ### Step 5：剪辑
 先一键拼初剪（v0.7.0）：
 
